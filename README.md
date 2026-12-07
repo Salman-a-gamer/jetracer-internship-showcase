@@ -10,6 +10,8 @@ The figure shows a CPU replay on one training frame. The validation results belo
 
 ## Run the waypoint model
 
+Hugging Face release location (upload pending): [Salman-Syed/jetracer-waypoint-resnet18](https://huggingface.co/Salman-Syed/jetracer-waypoint-resnet18).
+
 From this repository directory, install the CPU dependencies and pass any local RGB road image. The program prints six `[lateral, forward]` pairs in meters, in order from 0.5 to 3 seconds. It runs offline after installation.
 
 ```bash
@@ -32,6 +34,8 @@ The model was tested with OpenCV DNN on CPU. The replay for frame `n015-2018-07-
 Both CNN runs used a 5:1 lateral-to-forward Smooth L1 weighting. The second evaluated the best saved checkpoint. The first evaluated its in-memory model after training. The change in ADE cannot be attributed to dropout alone. [Training notebook](notebooks/waypoint-training.ipynb) · [All 55 CNN epoch records](results/epoch-history.csv)
 
 ## From detections to decisions
+
+The portfolio gallery shows the four-wheeled JetRacer on the lab bench and an early output combining vehicle detections with a free-space steering arrow. Two later zero-throttle tests show the waypoint overlay. The baseline frame displays **1.1 FPS** and the native TensorRT frame displays **29.1 FPS**. These readings describe individual frames in different scenes. Measuring sustained throughput or speedup would require a timed run on the same input. [Hardware and output gallery](https://salmanimransyed.com/#research) · [Baseline frame](https://salmanimransyed.com/jetracer-baseline.jpg) · [TensorRT frame](https://salmanimransyed.com/jetracer-optimized.jpg)
 
 The JetRacer prototype processed each camera frame along two paths. YOLO supplied class, box and confidence. OpenCV estimated an open gap in the lower image region. The decision engine combined those signals into a steering and throttle target. A debug overlay helped expose false stops, missing car boxes and a frame/mask mismatch. Live perception and stopping were observed on the Nano at approximately 4 FPS by student estimate. Route completion, stopping distance and optimized throughput remain unmeasured.
 
