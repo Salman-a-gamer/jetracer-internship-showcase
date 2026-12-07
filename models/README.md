@@ -1,4 +1,5 @@
 ---
+license: cc-by-nc-sa-4.0
 library_name: onnx
 tags:
 - computer-vision
@@ -12,6 +13,8 @@ tags:
 This student-trained model predicts a three-second path from a single front-camera frame. Its intended use is offline study of trajectory regression and edge inference. It was adapted from torchvision’s pretrained ResNet-18, replacing the classifier with dropout (0.3) and a 12-output linear layer.
 
 ## Input and output
+
+The selected license for the release author's licensable contributions to the waypoint weights is Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International. Credit Salman Imran Syed, link the license, identify modifications, and share adaptations under the same terms when distributing them. The pretrained torchvision weights and nuScenes data retain their applicable upstream terms. [License text](LICENSE)
 
 - Input named `input`: float32 RGB tensor, NCHW, 224 × 224. Resize bilinearly, divide pixel values by 255, then normalize with mean [0.485, 0.456, 0.406] and standard deviation [0.229, 0.224, 0.225].
 - Output named `output`: 12 floats per image. Reshape to [6, 2] for lateral x and forward y offsets in meters at 0.5-second intervals.
