@@ -10,7 +10,7 @@ The figure shows a CPU replay on one training frame. The validation results belo
 
 ## Run the waypoint model
 
-Hugging Face release location (upload pending): [Salman-Syed/jetracer-waypoint-resnet18](https://huggingface.co/Salman-Syed/jetracer-waypoint-resnet18).
+Hugging Face release location: [Salman-Syed/jetracer-waypoint-resnet18](https://huggingface.co/Salman-Syed/jetracer-waypoint-resnet18).
 
 From this repository directory, install the CPU dependencies and pass any local RGB road image. The program prints six `[lateral, forward]` pairs in meters, in order from 0.5 to 3 seconds. It runs offline after installation.
 
